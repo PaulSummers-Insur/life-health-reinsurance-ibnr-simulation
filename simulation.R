@@ -172,19 +172,3 @@ print(paste0("Expected E[S]: ", round(expected_loss_y1, 2),
              " | Simulation Mean: ", round(mean(y1_health_losses), 2)))
 print(paste0("Expected SD(S): ", round(sd_loss_y1, 2),
              " | Simulation SD: ", round(sd(y1_health_losses), 2)))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
