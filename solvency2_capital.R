@@ -1,4 +1,3 @@
-
 library(dplyr)
 
 if(!exists("rein_panel") || !exists("trial_totals")) {
@@ -120,13 +119,3 @@ print(annual_tail_summary, row.names=FALSE)
 
 print(paste0("Single Year Shock Cushion and 25% Stress Check."))
 print(capital_shock_summary, row.names=FALSE)
-
-
-
-
-
-
-
-
-
-
