@@ -1,4 +1,3 @@
-
 library(tidyr)
 library(dplyr)
 if (!exists("all_claims") || !exists("sim_panel")) {
@@ -100,6 +99,3 @@ print(paste0(
   "Gross IBNR: $", round(mean(trial_totals$cum_gross_ibnr),2),
   " ; Net IBNR: $", round(mean(trial_totals$cum_net_ibnr),2)
 ))
-
-
-
