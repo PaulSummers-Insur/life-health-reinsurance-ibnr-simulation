@@ -16,8 +16,13 @@ This project runs a 5 year Monte Carlo simulation of a **10,000-policy portfolio
 - **Reinsurance Treaties:** Applies a **25% Quota Share** across claims and premiums. Applies a **Surplus Share** on Term Life policies above a $250,000 per-life retention limit, capping total ceded amounts to never exceed the gross claim.
 - **Gross vs Net IBNR:** Splits the unreported claims (`is_ibnr`) into gross, ceded, and net components, groups them by trial and year onto a full trial-year table (`rein_panel`), and summarizes five year cumulative trials across trials. 
 
+### Step 3: Solvency II Tail and Cushion Analysis (`solvency2_capital.R`)
+- **Tail Percentiles (Gross vs Net):** Compares average losses against 50th, 95th, 99th, and 99.5th percentiles with worst case Gross vs Net throughout 5 year cumulative totals and individual trial years.
+- **Shock Cushion and Stress Check:** Measures the extra cushion above average annual losses that are needed to reach the 99.5th percentile year. It applies a 25% stress check to annual gross and net loss vectors.
+- **Power BI Exports:** Writes summary CSVs (`solvency2_5yr_tail_summary.csv`, `solvency2_1yr_tail_summary.csv`, and `solvency2_cushion_shock_summary.csv`) for visualization in Power BI. 
+
 
 ## How to Run
-1. Install the required packages (`tldyr` and `dyplr`) if you do not have them installed:
+1. Install the required packages (`tidyr` and `dplyr`) if you do not have them installed:
 ```r
    install.packages(c("tidyr", "dplyr"))
