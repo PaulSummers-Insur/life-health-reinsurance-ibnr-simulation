@@ -119,7 +119,7 @@ for (trial in 1:n_trials) {
     trial = trial,
     year = 1:n_years,
     active_pols = n_active_year,
-    gross_prem = premium_year,
+    gross_premium = premium_year,
     gross_claims = claims_year,
     gross_ibnr = ibnr_year
   )
