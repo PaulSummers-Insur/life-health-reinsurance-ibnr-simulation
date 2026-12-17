@@ -119,3 +119,7 @@ print(annual_tail_summary, row.names=FALSE)
 
 print(paste0("Single Year Shock Cushion and 25% Stress Check."))
 print(capital_shock_summary, row.names=FALSE)
+
+write.csv(cum_tail_summary, "solvency2_5yr_tail_summary.csv", row.names = FALSE)
+write.csv(annual_tail_summary, "solvency2_1yr_tail_summary.csv", row.names = FALSE)
+write.csv(capital_shock_summary, "solvency2_cushion_shock_summary.csv", row.names = FALSE)
