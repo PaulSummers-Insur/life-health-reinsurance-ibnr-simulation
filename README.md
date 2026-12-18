@@ -3,7 +3,7 @@
 **Status:** Work in Progress (WIP) - Building one part at a time in R.
 
 ## Overall
-This project runs a 5 year Monte Carlo simulation of a **10,000-policy portfolio** (5,000 each for Term Life and Health) across **1,000 trials**. The goal of this project is to connect probability and loss-modeling concepts into actuarial topics such as reinsurance treaties, IBNR reserves, Solvency II capital concepts, and IFRS 17 measurements.
+This project runs a 5 Year Monte Carlo simulation of a **10,000-policy portfolio** (5,000 each for Term Life and Health) across **1,000 trials**. The goal of this project is to connect probability and loss-modeling concepts into actuarial topics such as reinsurance treaties, IBNR reserves, Solvency II capital concepts, and IFRS 17 measurements.
 
 
 ## Current Progress 
@@ -17,12 +17,20 @@ This project runs a 5 year Monte Carlo simulation of a **10,000-policy portfolio
 - **Gross vs Net IBNR:** Splits the unreported claims (`is_ibnr`) into gross, ceded, and net components, groups them by trial and year onto a full trial-year table (`rein_panel`), and summarizes five year cumulative trials across trials. 
 
 ### Step 3: Solvency II Tail and Cushion Analysis (`solvency2_capital.R`)
-- **Tail Percentiles (Gross vs Net):** Compares average losses against 50th, 95th, 99th, and 99.5th percentiles with worst case Gross vs Net throughout 5 year cumulative totals and individual trial years.
+- **Tail Percentiles (Gross vs Net):** Compares average losses against 50th, 95th, 99th, and 99.5th percentiles with worst case Gross vs Net throughout 5 Year cumulative totals and individual trial years.
 - **Shock Cushion and Stress Check:** Measures the extra cushion above average annual losses that are needed to reach the 99.5th percentile year. It applies a 25% stress check to annual gross and net loss vectors.
 - **Power BI Exports:** Writes summary CSVs (`solvency2_5yr_tail_summary.csv`, `solvency2_1yr_tail_summary.csv`, and `solvency2_cushion_shock_summary.csv`) for visualization in Power BI. 
+
+### Step 4: IFRS 17 GMM Prototype (`ifrs17_gmm.R`)
+- **Fulfillment Cash Flows and Risk Adjustments:** Reconstructs the 5 Year Term Life Cohort panel trial by trial (following claims, death exits, and lapses in order), discounts premiums and death claims back at a 4% flat rate, and uses 50% of the PV net cash flow standard deviation as an estimated Risk Adjustment approximation.
+- **CSM and Onerous Contract Logic:** Takes the discounted net cash flows minus the Risk Adjustment to see if the cohort starts with a positive CSM or an onerous loss, then spreads the CSM across the 5 years using active face amount as coverage units.
+- **Quota Share Check:** Adds a proportional net CSM check which is scaled by `(1 - qs_rate)` (defaults to a 25% Quota Share) and prints the summary tables. This is a simplified scaling check instead of a full reinsurance held GMM calculation. 
+- **BI Exports:** Writes `ifrs17_gmm_summary.csv` and `ifrs17_csm_schedule.csv` for reporting.
+
 
 
 ## How to Run
 1. Install the required packages (`tidyr` and `dplyr`) if you do not have them installed:
 ```r
    install.packages(c("tidyr", "dplyr"))
+```
