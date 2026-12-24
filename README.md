@@ -28,11 +28,11 @@ This project runs a 5 Year Monte Carlo simulation of a **10,000-policy portfolio
 - **BI Exports:** Writes `ifrs17_gmm_summary.csv` and `ifrs17_csm_schedule.csv` for reporting.
 
 ### Step 5: Power BI Report (`actuarial-reinsurance-solvency-ifrs17-dashboard.pbix`)
-- **Executive and Reinsurance:** KPI cards and Gross vs Net quantile comparisons (5 Year Cumulative vs 1 Year Trial horizon note).
+- **Overview and Reinsurance:** KPI cards and Gross vs Net quantile comparisons (5 Year Cumulative vs 1 Year Trial horizon note).
 - **Solvency II Stress Check:** Baseline cushion above mean vs shocked cushion after the +25% claim stress test.
 - **IFRS 17 GMM:** Present value components, Risk Adjustment, initial CSM/onerous check, and annual coverage unit runoff.
 - **Visuals:**
-- ![Executive and Reinsurance](screenshots/page-1-executive-reinsurance.PNG)
+- ![Overview and Reinsurance](screenshots/page-1-overview-reinsurance.PNG)
 - ![Solvency II Stress Check](screenshots/page-2-solvency2-stress.PNG)
 - ![IFRS 17 GMM](screenshots/page-3-ifrs17-gmm.PNG)
 
