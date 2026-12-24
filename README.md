@@ -1,9 +1,9 @@
 # Life & Health Reinsurance, IBNR, Solvency II and IFRS 17 Simulation
 
-**Status:** Work in Progress (WIP) - Building one part at a time in R.
+**Complete (v1)**
 
 ## Overall
-This project runs a 5 Year Monte Carlo simulation of a **10,000-policy portfolio** (5,000 each for Term Life and Health) across **1,000 trials**. The goal of this project is to connect probability and loss-modeling concepts into actuarial topics such as reinsurance treaties, IBNR reserves, Solvency II capital concepts, and IFRS 17 measurements.
+This project runs a 5 Year Monte Carlo simulation of a **10,000-policy portfolio** (roughly 5,000 each for Term Life and Health) across **1,000 trials**. The goal of this project is to connect probability and loss-modeling concepts into actuarial topics such as reinsurance treaties, IBNR reserves, Solvency II capital concepts, and IFRS 17 measurements.
 
 
 ## Current Progress 
@@ -14,7 +14,7 @@ This project runs a 5 Year Monte Carlo simulation of a **10,000-policy portfolio
 
 ### Step 2: Reinsurance and IBNR (`reinsurance.R`)
 - **Reinsurance Treaties:** Applies a **25% Quota Share** across claims and premiums. Applies a **Surplus Share** on Term Life policies above a $250,000 per-life retention limit, capping total ceded amounts to never exceed the gross claim.
-- **Gross vs Net IBNR:** Splits the unreported claims (`is_ibnr`) into gross, ceded, and net components, groups them by trial and year onto a full trial-year table (`rein_panel`), and summarizes five year cumulative trials across trials. 
+- **Gross vs Net IBNR:** Splits the unreported claims (`is_ibnr`) into gross, ceded, and net components, groups them by trial and year onto a full trial-year table (`rein_panel`), and summarizes five year cumulative claims across trials. 
 
 ### Step 3: Solvency II Tail and Cushion Analysis (`solvency2_capital.R`)
 - **Tail Percentiles (Gross vs Net):** Compares average losses against 50th, 95th, 99th, and 99.5th percentiles with worst case Gross vs Net throughout 5 Year cumulative totals and individual trial years.
@@ -27,10 +27,22 @@ This project runs a 5 Year Monte Carlo simulation of a **10,000-policy portfolio
 - **Quota Share Check:** Adds a proportional net CSM check which is scaled by `(1 - qs_rate)` (defaults to a 25% Quota Share) and prints the summary tables. This is a simplified scaling check instead of a full reinsurance held GMM calculation. 
 - **BI Exports:** Writes `ifrs17_gmm_summary.csv` and `ifrs17_csm_schedule.csv` for reporting.
 
+### Step 5: Power BI Report (`actuarial-reinsurance-solvency-ifrs17-dashboard.pbix`)
+- **Executive and Reinsurance:** KPI cards and Gross vs Net quantile comparisons (5 Year Cumulative vs 1 Year Trial horizon note).
+- **Solvency II Stress Check:** Baseline cushion above mean vs shocked cushion after the +25% claim stress test.
+- **IFRS 17 GMM:** Present value components, Risk Adjustment, initial CSM/onerous check, and annual coverage unit runoff.
+- **Visuals:**
+- ![Executive and Reinsurance](screenshots/page-1-executive-reinsurance.PNG)
+- ![Solvency II Stress Check](screenshots/page-2-solvency2-stress.PNG)
+- ![IFRS 17 GMM](screenshots/page-3-ifrs17-gmm.PNG)
 
 
 ## How to Run
 1. Install the required packages (`tidyr` and `dplyr`) if you do not have them installed:
 ```r
    install.packages(c("tidyr", "dplyr"))
+   library(tidyr)
+   library(dplyr)
 ```
+2. Run the R Scripts in order (`simulation.R` then `reinsurance.R` then `solvency2_capital.R` and `ifrs17_gmm.R`) to generate the CSV exports.
+3. Open `actuarial-reinsurance-solvency-ifrs17-dashboard.pbix` in Power BI Desktop to review the report, or check out the PNG snapshots in `screenshots/`.
